@@ -109,7 +109,7 @@ app.post('/login', (request, response) => {
     }
 
     const { password: _, ...safe } = coder;
-    return response.status(200).json(safe);
+    return response.status(200).json({ ...safe, role: 'coder' });
   }
 
   const lead = teamLeads.find(
@@ -120,20 +120,39 @@ app.post('/login', (request, response) => {
     return response.status(401).json({ error: 'Invalid email or password.' });
   }
 
-  return response.status(200).json(lead);
+  const { password: _, ...safe } = lead;
+  return response.status(200).json({ ...safe, role: 'lead' });
 });
 
 app.get('/api/coders/:id/courses', (request, response) => {
   try {
     const full = readDb();
+    const coderId = request.params.id;
     const coderCourses = (full.courses ?? []).filter(
-      (c) => c.codersEnrolled.includes(request.params.id)
+      (c) => c.codersEnrolled.includes(coderId)
     );
-    const summary = coderCourses.map(({ modules, ...rest }) => ({
-      ...rest,
-      lessonCount: (modules ?? []).reduce((sum, m) => sum + (m.lessons?.length ?? 0), 0),
-      moduleCount: (modules ?? []).length,
-    }));
+
+    const summary = coderCourses.map(({ modules, ...rest }) => {
+      const lessonIds = (modules ?? []).flatMap(m => (m.lessons ?? []).map(l => l.id));
+      const lessonCount = lessonIds.length;
+
+      const progressEntries = (full.progress ?? []).filter(
+        p => p.coderId === coderId && p.completed && lessonIds.includes(p.lessonId)
+      );
+
+      const submissions = (full.submissions ?? []).filter(
+        s => s.coderId === coderId && lessonIds.includes(s.lessonId)
+      );
+
+      return {
+        ...rest,
+        lessonCount,
+        moduleCount: (modules ?? []).length,
+        progressCount: progressEntries.length,
+        submissionDates: submissions.map(s => s.submittedAt),
+      };
+    });
+
     return response.status(200).json(summary);
   } catch (error) {
     console.error('Error fetching coder courses:', error);
@@ -222,7 +241,7 @@ app.get('/api/progress/:coderId', (request, response) => {
 });
 
 app.post('/api/submissions', (request, response) => {
-  const { coderId, lessonId, content } = request.body;
+  const { coderId, lessonId, content, branch } = request.body;
 
   if (!coderId || !lessonId || !content) {
     return response.status(400).json({ error: 'coderId, lessonId and content are required.' });
@@ -237,6 +256,7 @@ app.post('/api/submissions', (request, response) => {
     if (existing !== -1) {
       full.submissions[existing].content = content;
       full.submissions[existing].submittedAt = new Date().toISOString();
+      if (branch) full.submissions[existing].branch = branch;
     } else {
       if (!full.submissions) full.submissions = [];
       full.submissions.push({
@@ -244,7 +264,9 @@ app.post('/api/submissions', (request, response) => {
         coderId,
         lessonId,
         content,
+        branch: branch || 'main',
         submittedAt: new Date().toISOString(),
+        comments: [],
         grade: null,
         feedback: null,
       });
@@ -301,6 +323,44 @@ app.get('/api/grades/:coderId', (request, response) => {
     return response.status(200).json(withCourseInfo);
   } catch (error) {
     console.error('Error fetching grades:', error);
+    return response.status(500).json({ error: 'Internal server error.' });
+  }
+});
+
+app.get('/api/analytics/summary', (request, response) => {
+  try {
+    const full = readDb();
+    const fullCourses = full.courses ?? [];
+    const fullSubmissions = full.submissions ?? [];
+    const fullProgress = full.progress ?? [];
+
+    const allSubmissions = fullSubmissions.map((s) => {
+      let courseName = '';
+      let lessonTitle = '';
+      for (const course of fullCourses) {
+        for (const mod of (course.modules ?? [])) {
+          const lesson = (mod.lessons ?? []).find((l) => l.id === s.lessonId);
+          if (lesson) {
+            courseName = course.name;
+            lessonTitle = lesson.title;
+            break;
+          }
+        }
+        if (courseName) break;
+      }
+      return { ...s, courseName, lessonTitle };
+    });
+
+    const codersWithInfo = (full.coders ?? []).map(({ password, ...c }) => c);
+
+    return response.status(200).json({
+      coders: codersWithInfo,
+      submissions: allSubmissions,
+      progress: fullProgress,
+      courses: fullCourses.map(({ modules, ...rest }) => rest),
+    });
+  } catch (error) {
+    console.error('Error fetching analytics summary:', error);
     return response.status(500).json({ error: 'Internal server error.' });
   }
 });

@@ -1,56 +1,61 @@
 import { createModal, closeModal } from './modal.js';
+import { icons } from '../utils/icons.js';
 
 const TYPE_ICONS = {
-  video: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
-  reading: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
-  assignment: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  video: icons.play,
+  reading: icons.fileText,
+  assignment: icons.terminal,
 };
 
 export function openLessonModal(lesson, coderId, isCompleted, submission, onToggle, onSubmit) {
-  const icon = TYPE_ICONS[lesson.type] || '';
+  const icon = TYPE_ICONS[lesson.type] || icons.fileText;
 
   const gradeInfo = submission?.grade != null
-    ? `<div class="lesson-modal__grade">
-        <span class="lesson-modal__grade-badge">Calificación: ${submission.grade}/100</span>
-        ${submission.feedback ? `<p class="lesson-modal__feedback">${submission.feedback}</p>` : ''}
+    ? `<div class="px-6 py-4 border-t border-border bg-bg-card">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-info/10 text-info text-sm font-medium">${submission.grade}/100</span>
+          ${submission.feedback ? `<span class="text-xs text-zinc-500">— ${submission.feedback}</span>` : ''}
+        </div>
       </div>`
     : '';
 
   let contentHTML = '';
 
   if (lesson.type === 'video') {
-    contentHTML = `<div class="lesson-modal__video">
-      <iframe src="${lesson.content}" frameborder="0" allowfullscreen></iframe>
+    contentHTML = `<div class="px-6 py-4">
+      <div class="aspect-video rounded-lg overflow-hidden bg-black">
+        <iframe src="${lesson.content}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+      </div>
     </div>`;
   } else {
-    contentHTML = `<div class="lesson-modal__text"><p>${lesson.content}</p></div>`;
+    contentHTML = `<div class="px-6 py-4 text-sm text-zinc-300 leading-relaxed whitespace-pre-wrap font-mono">${lesson.content}</div>`;
   }
 
   const overlay = createModal(`
-    <div class="lesson-modal__header">
-      <span class="lesson-modal__type-icon">${icon}</span>
-      <div>
-        <h3 class="lesson-modal__title">${lesson.title}</h3>
-        <span class="lesson-modal__duration">${lesson.duration}</span>
+    <div class="flex items-center gap-3 px-6 pt-5 pb-3 border-b border-border">
+      <span class="text-info w-5 h-5 flex items-center justify-center">${icon}</span>
+      <div class="flex-1 min-w-0">
+        <h3 class="text-base font-semibold text-zinc-100 truncate">${lesson.title}</h3>
+        <span class="text-xs text-zinc-500">${lesson.duration}</span>
       </div>
     </div>
 
     ${contentHTML}
 
     ${lesson.type === 'assignment' ? `
-      <div class="lesson-modal__submit">
-        <h4>Entrega</h4>
-        ${submission ? '<p class="lesson-modal__submitted">✓ Entregado</p>' : ''}
-        <textarea id="submitContent" class="lesson-modal__textarea" placeholder="Pega el enlace o texto de tu entrega...">${submission?.content || ''}</textarea>
-        <button id="submitBtn" class="lesson-modal__btn lesson-modal__btn--primary">${submission ? 'Actualizar entrega' : 'Entregar'}</button>
+      <div class="px-6 py-4 border-t border-border">
+        <h4 class="text-sm font-semibold text-zinc-300 mb-3">Submission</h4>
+        ${submission ? '<div class="flex items-center gap-2 mb-3 text-xs text-success"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Submitted</div>' : ''}
+        <textarea id="submitContent" class="w-full px-3 py-2 rounded-lg bg-bg-primary border border-border text-sm text-zinc-100 placeholder-zinc-600 outline-none focus:border-info transition-colors resize-none font-mono" rows="4" placeholder="Paste your submission link or text...">${submission?.content || ''}</textarea>
+        <button id="submitBtn" class="mt-3 px-4 py-2 rounded-lg bg-info text-white text-sm font-medium hover:brightness-110 transition-all">${submission ? 'Update submission' : 'Submit'}</button>
       </div>
       ${gradeInfo}
     ` : ''}
 
     ${lesson.type !== 'assignment' ? `
-      <div class="lesson-modal__actions">
-        <button id="toggleProgressBtn" class="lesson-modal__btn ${isCompleted ? 'lesson-modal__btn--outline' : 'lesson-modal__btn--primary'}">
-          ${isCompleted ? '✓ Completado' : 'Marcar como completado'}
+      <div class="px-6 py-4 border-t border-border flex justify-end">
+        <button id="toggleProgressBtn" class="px-4 py-2 rounded-lg text-sm font-medium transition-all ${isCompleted ? 'border border-border text-zinc-400 hover:bg-bg-card' : 'bg-info text-white hover:brightness-110'}">
+          ${isCompleted ? '✓ Completed' : 'Mark as completed'}
         </button>
       </div>
     ` : ''}

@@ -50,10 +50,10 @@ export const api = {
   getProgress: (coderId) =>
     request(`/api/progress/${coderId}`),
 
-  submitAssignment: (coderId, lessonId, content) =>
+  submitAssignment: (coderId, lessonId, content, branch) =>
     request('/api/submissions', {
       method: 'POST',
-      body: JSON.stringify({ coderId, lessonId, content }),
+      body: JSON.stringify({ coderId, lessonId, content, branch }),
     }),
 
   getSubmissions: (coderId) =>
@@ -61,4 +61,7 @@ export const api = {
 
   getGrades: (coderId) =>
     request(`/api/grades/${coderId}`),
+
+  getAnalytics: () =>
+    request('/api/analytics/summary'),
 };

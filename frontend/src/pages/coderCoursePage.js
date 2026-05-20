@@ -1,6 +1,7 @@
 import { authStore } from '../store/authStore.js';
 import { api } from '../utils/api.js';
-import { showToast } from '../components/toast.js';
+import { showToast } from '../utils/toast.js';
+import { icons } from '../utils/icons.js';
 import { openLessonModal } from '../components/lessonModal.js';
 import { navigate } from '../router.js';
 
@@ -19,17 +20,16 @@ export function mountCoderCourse(container, params) {
   }
 
   container.innerHTML = `
-    <div class="course-page">
-      <header class="course-page__header">
-        <button id="backBtn" class="course-page__back">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          Volver
-        </button>
-        <button id="logoutBtnCourse" class="dashboard-header__logout">Cerrar sesión</button>
-      </header>
+    <div class="py-8 max-w-4xl">
+      <button id="backBtn" class="flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-300 transition-colors mb-6">
+        ${icons.chevronRight}
+        <span>Back to dashboard</span>
+      </button>
 
-      <div id="courseContent" class="course-content">
-        <div class="course-content__loading">Cargando curso...</div>
+      <div id="courseContent">
+        <div class="flex items-center justify-center py-16">
+          <div class="w-6 h-6 border-2 border-info border-t-transparent rounded-full animate-spin"></div>
+        </div>
       </div>
     </div>
   `;
@@ -37,14 +37,7 @@ export function mountCoderCourse(container, params) {
   const backBtn = container.querySelector('#backBtn');
   backBtn.addEventListener('click', () => navigate('coder'));
 
-  const logoutBtn = container.querySelector('#logoutBtnCourse');
-  logoutBtn.addEventListener('click', () => {
-    authStore.logout();
-    navigate('login');
-  });
-
   let mounted = true;
-
   const content = container.querySelector('#courseContent');
 
   const loadCourse = async () => {
@@ -55,27 +48,27 @@ export function mountCoderCourse(container, params) {
       renderCourse(course);
     } catch {
       if (!mounted) return;
-      content.innerHTML = '<p class="course-content__error">Error al cargar el curso.</p>';
+      content.innerHTML = '<p class="text-sm text-danger text-center py-16">Failed to load course.</p>';
     }
   };
 
   const toggleProgress = async (lessonId, completed) => {
     try {
       await api.toggleProgress(user.id, lessonId, completed);
-      showToast(completed ? 'Completado' : 'Progreso actualizado', 'success');
+      showToast(completed ? 'Completed' : 'Progress updated', 'success');
       await loadCourse();
     } catch {
-      showToast('Error al actualizar progreso', 'error');
+      showToast('Failed to update progress', 'error');
     }
   };
 
   const submitAssignment = async (lessonId, contentText) => {
     try {
       await api.submitAssignment(user.id, lessonId, contentText);
-      showToast('Entrega enviada', 'success');
+      showToast('Submission sent', 'success');
       await loadCourse();
     } catch {
-      showToast('Error al enviar entrega', 'error');
+      showToast('Failed to submit', 'error');
     }
   };
 
@@ -94,52 +87,48 @@ export function mountCoderCourse(container, params) {
       submissionsMap[s.lessonId] = s;
     });
 
-    const courseTypeIcon = (type) => {
-      if (type === 'video') return '🎬';
-      if (type === 'reading') return '📖';
-      if (type === 'assignment') return '📝';
-      return '📄';
-    };
-
     const modulesHTML = [...modules]
       .sort((a, b) => a.order - b.order)
-      .map(
-        (mod, idx) => `
-          <div class="course-module">
-            <div class="course-module__header ${idx === 0 ? 'course-module__header--open' : ''}">
-              <span class="course-module__icon">${idx === 0 ? '▼' : '▶'}</span>
-              <h3 class="course-module__title">${mod.name}</h3>
-              <span class="course-module__count">${mod.lessons?.length || 0} lecciones</span>
+      .map((mod, idx) => {
+        const lessonItems = (mod.lessons || []).map((lesson) => {
+          const isCompleted = completedLessons.has(lesson.id);
+          const sub = submissionsMap[lesson.id];
+          const hasGrade = sub?.grade != null;
+          const typeIcon = lesson.type === 'video' ? icons.play
+            : lesson.type === 'reading' ? icons.fileText
+            : icons.terminal;
+
+          return `
+            <div class="lesson-item flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-bg-card transition-colors rounded-lg ${isCompleted ? 'opacity-80' : ''}" data-lesson-id="${lesson.id}">
+              <span class="w-4 h-4 flex items-center justify-center text-zinc-500 flex-shrink-0">${typeIcon}</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm text-zinc-300 truncate ${isCompleted ? 'line-through text-zinc-500' : ''}">${lesson.title}</p>
+                <p class="text-xs text-zinc-600">${lesson.type} · ${lesson.duration}</p>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                ${isCompleted ? '<span class="w-5 h-5 rounded-full bg-success/20 flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>' : ''}
+                ${hasGrade ? `<span class="px-2 py-0.5 rounded-full bg-info/10 text-info text-xs font-medium">${sub.grade}</span>` : ''}
+                ${sub && !hasGrade ? '<span class="w-2 h-2 rounded-full bg-warning"></span>' : ''}
+              </div>
             </div>
-            <div class="course-module__body ${idx === 0 ? 'course-module__body--open' : ''}">
-              ${(mod.lessons || [])
-                .map((lesson) => {
-                  const isCompleted = completedLessons.has(lesson.id);
-                  const sub = submissionsMap[lesson.id];
-                  const hasGrade = sub?.grade != null;
-                  return `
-                    <div class="lesson-item ${isCompleted ? 'lesson-item--completed' : ''}" data-lesson-id="${lesson.id}">
-                      <span class="lesson-item__icon">${courseTypeIcon(lesson.type)}</span>
-                      <div class="lesson-item__info">
-                        <span class="lesson-item__title">${lesson.title}</span>
-                        <span class="lesson-item__meta">${lesson.type} · ${lesson.duration}</span>
-                      </div>
-                      <div class="lesson-item__status">
-                        ${isCompleted ? '<span class="lesson-item__badge lesson-item__badge--done">✓</span>' : ''}
-                        ${hasGrade ? `<span class="lesson-item__badge lesson-item__badge--grade">${sub.grade}</span>` : ''}
-                        ${sub && !hasGrade ? '<span class="lesson-item__badge lesson-item__badge--pending">⏳</span>' : ''}
-                      </div>
-                    </div>
-                  `;
-                })
-                .join('')}
+          `;
+        }).join('');
+
+        return `
+          <div class="course-module border border-border rounded-lg overflow-hidden">
+            <div class="course-module__header flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-bg-card transition-colors ${idx === 0 ? '' : ''}" data-module="${mod.id}">
+              <span class="module-arrow text-zinc-500 w-3 flex items-center justify-center transition-transform text-xs ${idx === 0 ? 'rotate-90' : ''}">${icons.chevronRight}</span>
+              <h3 class="text-sm font-medium text-zinc-200 flex-1">${mod.name}</h3>
+              <span class="text-xs text-zinc-500">${mod.lessons?.length || 0} lessons</span>
+            </div>
+            <div class="module-body ${idx === 0 ? '' : 'hidden'}">
+              <div class="px-2 pb-2 space-y-0.5">${lessonItems}</div>
             </div>
           </div>
-        `
-      )
-      .join('');
+        `;
+      }).join('');
 
-    const gradesHTML = (course.submissions || [])
+    const gradesRows = (course.submissions || [])
       .filter((s) => s.grade != null)
       .map((s) => {
         let lessonTitle = '';
@@ -148,76 +137,68 @@ export function mountCoderCourse(container, params) {
           if (l) { lessonTitle = l.title; break; }
         }
         return `
-          <tr>
-            <td class="dashboard-table__cell">${lessonTitle}</td>
-            <td class="dashboard-table__cell"><span class="dashboard-table__status dashboard-table__status--active">${s.grade}/100</span></td>
-            <td class="dashboard-table__cell">${s.feedback || '-'}</td>
+          <tr class="border-b border-border last:border-0">
+            <td class="py-3 px-4 text-sm text-zinc-300">${lessonTitle}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-info/10 text-info text-xs font-medium">${s.grade}/100</span></td>
+            <td class="py-3 px-4 text-sm text-zinc-500">${s.feedback || '—'}</td>
           </tr>
         `;
-      })
-      .join('');
+      }).join('');
 
     content.innerHTML = `
-      <div class="course-hero" style="border-left-color: ${course.color}">
-        <div>
-          <h1 class="course-hero__title">${course.name}</h1>
-          <p class="course-hero__instructor">Instructor: ${course.instructor}</p>
-          <p class="course-hero__desc">${course.description}</p>
+      <div class="mb-8 pl-4 border-l-4 rounded-sm" style="border-color: ${course.color}">
+        <h1 class="text-2xl font-semibold text-zinc-100">${course.name}</h1>
+        <p class="text-sm text-zinc-500 mt-1">${course.instructor}</p>
+        <p class="text-sm text-zinc-400 mt-2 max-w-2xl">${course.description}</p>
+      </div>
+
+      <div class="mb-8">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs text-zinc-500">${completedCount} of ${totalLessons} lessons completed</span>
+          <span class="text-xs font-medium text-zinc-400">${progressPct}%</span>
+        </div>
+        <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+          <div class="h-full rounded-full bg-info transition-all duration-500" style="width: ${progressPct}%"></div>
         </div>
       </div>
 
-      <div class="course-progress">
-        <div class="course-progress__info">
-          <span class="course-progress__text">${completedCount} de ${totalLessons} lecciones completadas</span>
-          <span class="course-progress__pct">${progressPct}%</span>
-        </div>
-        <div class="course-progress__bar">
-          <div class="course-progress__fill" style="width: ${progressPct}%"></div>
-        </div>
-      </div>
-
-      <h2 class="course-section__title">Contenido del curso</h2>
-      <div class="course-modules">
+      <h2 class="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-4">Course Content</h2>
+      <div class="space-y-2">
         ${modulesHTML}
       </div>
 
-      ${gradesHTML ? `
-        <h2 class="course-section__title">Calificaciones</h2>
-        <div class="dashboard-card">
-          <div class="dashboard-table">
-            <table class="dashboard-table__element">
-              <thead class="dashboard-table__head">
-                <tr>
-                  <th class="dashboard-table__header-cell">Lección</th>
-                  <th class="dashboard-table__header-cell">Nota</th>
-                  <th class="dashboard-table__header-cell">Feedback</th>
-                </tr>
-              </thead>
-              <tbody>${gradesHTML}</tbody>
-            </table>
-          </div>
+      ${gradesRows ? `
+        <h2 class="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-4 mt-10">Grades</h2>
+        <div class="border border-border rounded-lg overflow-hidden">
+          <table class="w-full">
+            <thead>
+              <tr class="bg-bg-card">
+                <th class="py-3 px-4 text-left text-xs font-semibold text-zinc-500 uppercase tracking-wider">Lesson</th>
+                <th class="py-3 px-4 text-left text-xs font-semibold text-zinc-500 uppercase tracking-wider">Grade</th>
+                <th class="py-3 px-4 text-left text-xs font-semibold text-zinc-500 uppercase tracking-wider">Feedback</th>
+              </tr>
+            </thead>
+            <tbody>${gradesRows}</tbody>
+          </table>
         </div>
       ` : ''}
     `;
 
-    const moduleHeaders = content.querySelectorAll('.course-module__header');
-    moduleHeaders.forEach((header) => {
+    // Module accordion toggles
+    content.querySelectorAll('.course-module__header').forEach((header) => {
       header.addEventListener('click', () => {
         const body = header.nextElementSibling;
-        const icon = header.querySelector('.course-module__icon');
-        const isOpen = body.classList.contains('course-module__body--open');
-        body.classList.toggle('course-module__body--open');
-        header.classList.toggle('course-module__header--open');
-        icon.textContent = isOpen ? '▶' : '▼';
+        const arrow = header.querySelector('.module-arrow');
+        body.classList.toggle('hidden');
+        arrow.classList.toggle('rotate-90');
       });
     });
 
-    const lessonItems = content.querySelectorAll('.lesson-item');
-    lessonItems.forEach((item) => {
+    // Lesson clicks
+    content.querySelectorAll('.lesson-item').forEach((item) => {
       item.addEventListener('click', () => {
         const lessonId = item.dataset.lessonId;
         let lesson = null;
-        let modIdx = -1;
         for (const m of modules) {
           for (const l of (m.lessons || [])) {
             if (l.id === lessonId) { lesson = l; break; }

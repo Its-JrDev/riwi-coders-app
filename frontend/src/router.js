@@ -17,10 +17,17 @@ function getRoute() {
 
 let currentRoute = null;
 let currentCleanup = null;
+let renderTarget = null;
+
+export function setRenderTarget(el) {
+  renderTarget = el;
+}
+
+function getRenderTarget() {
+  return renderTarget || document.getElementById('app');
+}
 
 export function initRouter() {
-  const app = document.getElementById('app');
-
   const render = () => {
     const { name, params } = getRoute();
     const route = routes[name];
@@ -42,9 +49,10 @@ export function initRouter() {
       }
     }
 
-    app.innerHTML = '';
+    const target = getRenderTarget();
+    target.innerHTML = '';
 
-    const cleanup = route.mount(app, params);
+    const cleanup = route.mount(target, params);
     currentCleanup = typeof cleanup === 'function' ? cleanup : null;
     currentRoute = name;
   };
