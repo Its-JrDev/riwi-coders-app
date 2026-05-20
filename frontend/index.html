@@ -1,77 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>coder_app</title>
-    <!-- Development version -->
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-
-    <!-- Production version -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/style.css" />
+    <title>Riwi Coders App</title>
   </head>
-  <body class="h-screen">
-    <div
-      id="app"
-      class="h-full min-h-screen w-full flex justify-center items-center"
-    >
-      <div id="dashboard" class="w-full h-full flex items-center">
-        <aside class="w-72 h-full flex flex-col justify-between py-[2.5%]">
-          <div class="flex flex-col items-center justify-center">
-            <img src="" alt="" class="w-16 h-16 bg-gray-200 rounded-full" />
-            <div>
-              <p class="text-sm font-medium">Abrahan Villa</p>
-              <span class="text-gray-400 text-sm font-medium">Team Leader</span>
-            </div>
-          </div>
-          <nav class="flex-1 flex flex-col p-4 items-center">
-            <a href="#" class="capitalize">dashboard</a>
-          </nav>
-          <div class="px-4">
-            <button class="w-full h-10 uppercase font-medium flex items-center justify-center bg-red-300 text-red-800 hover:bg-red-400 hover:text-red-200 duration-200 transition-colors rounded-md">logout</button>
-          </div>
-        </aside>
-        <span class="h-[80%] w-px flex bg-gray-200"></span>
-        <section class="flex-1 p-4 w-full">
-          <table class="w-full rounded-md overflow-hidden">
-            <thead class="bg-gray-300">
-              <tr class="text-left uppercase h-14">
-                <th class="pl-4">id</th>
-                <th class="pl-4">name</th>
-                <th class="pl-4">clan</th>
-                <th class="pl-4">actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="text-left">
-                <td class="pl-4 h-12">1</td>
-                <td class="pl-4 h-12">Jaider</td>
-                <td class="pl-4 h-12">centurion</td>
-                <td class="flex gap-2 pl-4 h-12">
-                  <div class="w-full h-full flex gap-2 items-center">
-                    <button
-                      id="btn-edit"
-                      title="editar"
-                      class="w-8 h-8 flex items-center justify-center text-yellow-800 bg-yellow-300 rounded-md"
-                    >
-                      <i class="text-sm" data-lucide="pencil"></i>
-                    </button>
-                    <button
-                      title="eliminar"
-                      id="btn-delete"
-                      class="w-8 h-8 flex items-center justify-center text-red-800 bg-red-300 rounded-md"
-                    >
-                      <i class="text-sm" data-lucide="trash"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-      </div>
-    </div>
+  <body>
+    <div id="app"></div>
+    <div id="toast-container" class="toast-container"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

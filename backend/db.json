@@ -1,0 +1,704 @@
+{
+  "coders": [
+    {
+      "id": "7qDJ1-FE8XM",
+      "name": "Emanuel",
+      "age": 22,
+      "status": true,
+      "email": "emanuel@example.com",
+      "password": "esg4zf79"
+    },
+    {
+      "id": "u69yG3WWXy4",
+      "name": "Nando",
+      "age": 23,
+      "status": true,
+      "email": "nando@example.com",
+      "password": "n5NFiCU9"
+    },
+    {
+      "id": "g1MHyQzL49o",
+      "name": "Joiner",
+      "age": 23,
+      "status": true,
+      "email": "joiner@example.com",
+      "password": "eUovuzze"
+    },
+    {
+      "id": "9mrY8BFqpFI",
+      "name": "Arley",
+      "age": 27,
+      "status": true,
+      "email": "arley@example.com",
+      "password": "KxlexINe"
+    },
+    {
+      "id": "xdiF85j288o",
+      "name": "Francisco",
+      "age": 24,
+      "status": true,
+      "email": "francisco@example.com",
+      "password": "9ggWRhBX"
+    },
+    {
+      "id": "Kh2PRvXSA6o",
+      "name": "Andres G",
+      "age": 19,
+      "status": true,
+      "email": "andresg@example.com",
+      "password": "CSbZozjj"
+    },
+    {
+      "id": "8V02t1uw-90",
+      "name": "Kevin",
+      "age": 25,
+      "status": true,
+      "email": "kevin@example.com",
+      "password": "KoH7rT9f"
+    },
+    {
+      "id": "RRYWvoyBPuw",
+      "name": "Jhonatan M",
+      "age": 23,
+      "status": true,
+      "email": "jhonatanm@example.com",
+      "password": "OlheG425"
+    },
+    {
+      "id": "wWQzWIMi88Q",
+      "name": "Ibrahim",
+      "age": 28,
+      "status": true,
+      "email": "ibrahim@example.com",
+      "password": "jbOiQxYy"
+    },
+    {
+      "id": "_k6YYOLtuMA",
+      "name": "Erick",
+      "age": 20,
+      "status": true,
+      "email": "erick@example.com",
+      "password": "CRBHrJ7B"
+    },
+    {
+      "id": "QVbTrOh4XMs",
+      "name": "Andrea",
+      "age": 25,
+      "status": true,
+      "email": "andrea@example.com",
+      "password": "ja2Fesuv"
+    },
+    {
+      "id": "j2kk2cwV4xs",
+      "name": "Melissa",
+      "age": 21,
+      "status": true,
+      "email": "melissa@example.com",
+      "password": "vifToH7N"
+    },
+    {
+      "id": "AyS9tFSFzA8",
+      "name": "Maria Clara",
+      "age": 29,
+      "status": true,
+      "email": "mariaclara@example.com",
+      "password": "4P9mKiPl"
+    },
+    {
+      "id": "hm2xQ5yt7A",
+      "name": "Samuel",
+      "age": 24,
+      "status": true,
+      "email": "samuel@example.com",
+      "password": "qXC5WyqX"
+    },
+    {
+      "id": "ckLrkunYNus",
+      "name": "Gabriel",
+      "age": 19,
+      "status": true,
+      "email": "gabriel@example.com",
+      "password": "chTkdOxY"
+    },
+    {
+      "id": "ZpAr7gpwgzY",
+      "name": "Andres",
+      "age": 23,
+      "status": true,
+      "email": "andres@example.com",
+      "password": "d9eWFqYm"
+    },
+    {
+      "id": "0iAMfhRi9_Y",
+      "name": "Daniel",
+      "age": 25,
+      "status": true,
+      "email": "daniel@example.com",
+      "password": "w2c97wKb"
+    },
+    {
+      "id": "W33ruxde0X0",
+      "name": "Josue",
+      "age": 25,
+      "status": true,
+      "email": "josue@example.com",
+      "password": "e7CPvVqq"
+    },
+    {
+      "id": "AbVlA_BHMJI",
+      "name": "Josue P.",
+      "age": 22,
+      "status": true,
+      "email": "josuep.@example.com",
+      "password": "uwGwFgTg"
+    },
+    {
+      "id": "ni1vY3658rA",
+      "name": "Emmanuel",
+      "age": 17,
+      "status": true,
+      "email": "emmanuel@example.com",
+      "password": "KC6UpFW2"
+    },
+    {
+      "id": "837b45c0",
+      "name": "Jose",
+      "age": 18,
+      "status": true,
+      "email": "jrlara4739@gmail.com",
+      "password": "tHunt852"
+    }
+  ],
+  "teamLeads": [
+    {
+      "id": "tl-001",
+      "name": "Abraham",
+      "email": "abraham@example.com",
+      "password": "abraham@example.com"
+    }
+  ],
+  "courses": [
+    {
+      "id": "c1",
+      "name": "Desarrollo Web Full Stack",
+      "description": "Aprende HTML, CSS, JavaScript, React y Node.js desde cero. Construye aplicaciones web completas con las tecnologías más demandadas.",
+      "instructor": "Abraham",
+      "color": "#800000",
+      "codersEnrolled": [
+        "7qDJ1-FE8XM",
+        "u69yG3WWXy4",
+        "g1MHyQzL49o",
+        "9mrY8BFqpFI",
+        "xdiF85j288o",
+        "Kh2PRvXSA6o",
+        "8V02t1uw-90",
+        "RRYWvoyBPuw"
+      ],
+      "modules": [
+        {
+          "id": "c1m1",
+          "name": "HTML & CSS Fundamentals",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "c1l1",
+              "title": "Introducción a HTML",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/UB1O30fR-EE",
+              "duration": "12 min"
+            },
+            {
+              "id": "c1l2",
+              "title": "Etiquetas semánticas y estructura",
+              "type": "reading",
+              "content": "Las etiquetas semánticas HTML5 como <header>, <nav>, <main>, <section>, <article> y <footer> dan significado al contenido y mejoran la accesibilidad y el SEO. Cada una define una parte lógica de la página.",
+              "duration": "10 min"
+            },
+            {
+              "id": "c1l3",
+              "title": "CSS: Selectores y estilos básicos",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/1PnVor36_40",
+              "duration": "18 min"
+            },
+            {
+              "id": "c1l4",
+              "title": "Maquetación con Flexbox",
+              "type": "assignment",
+              "content": "Crea una página de perfil personal usando HTML semántico y CSS Flexbox. Debe incluir: foto, nombre, biografía, habilidades y una sección de proyectos. Aplica estilos con tu propia paleta de colores.",
+              "duration": "45 min",
+              "dueDate": "2026-06-05"
+            }
+          ]
+        },
+        {
+          "id": "c1m2",
+          "name": "JavaScript Essentials",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "c1l5",
+              "title": "Variables, tipos y operadores",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/W6NZfCO5SIk",
+              "duration": "20 min"
+            },
+            {
+              "id": "c1l6",
+              "title": "Funciones y scope",
+              "type": "reading",
+              "content": "Las funciones en JavaScript son bloques de código reutilizables. Se declaran con function, como expresiones o arrow functions. El scope determina qué variables son accesibles: global, function y block scope con let/const.",
+              "duration": "15 min"
+            },
+            {
+              "id": "c1l7",
+              "title": "Manipulación del DOM",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/0ik6X4DJKCc",
+              "duration": "25 min"
+            },
+            {
+              "id": "c1l8",
+              "title": "Mini proyecto: Lista de tareas",
+              "type": "assignment",
+              "content": "Construye una aplicación de lista de tareas (todo list) en JavaScript. Debe permitir agregar, marcar como completada y eliminar tareas. Usa manipulación del DOM y guarda las tareas en localStorage.",
+              "duration": "60 min",
+              "dueDate": "2026-06-12"
+            }
+          ]
+        },
+        {
+          "id": "c1m3",
+          "name": "React & Node.js",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "c1l9",
+              "title": "Introducción a React",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/Tn6-PIqc4UM",
+              "duration": "22 min"
+            },
+            {
+              "id": "c1l10",
+              "title": "Componentes y props",
+              "type": "reading",
+              "content": "React se basa en componentes. Un componente es una función que retorna JSX. Las props son argumentos que se pasan al componente para personalizar su renderizado. Los componentes se anidan para construir UIs complejas.",
+              "duration": "12 min"
+            },
+            {
+              "id": "c1l11",
+              "title": "API REST con Express",
+              "type": "assignment",
+              "content": "Crea una API REST básica con Express que tenga rutas CRUD para una colección de 'productos'. Usa un array en memoria como almacenamiento. Prueba con Postman o curl.",
+              "duration": "50 min",
+              "dueDate": "2026-06-19"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "Fundamentos de Programación",
+      "description": "Aprende lógica de programación, algoritmos y Python desde cero. Ideal para quienes empiezan en el mundo del desarrollo.",
+      "instructor": "Abraham",
+      "color": "#1a73e8",
+      "codersEnrolled": [
+        "wWQzWIMi88Q",
+        "_k6YYOLtuMA",
+        "QVbTrOh4XMs",
+        "j2kk2cwV4xs",
+        "AyS9tFSFzA8",
+        "7qDJ1-FE8XM",
+        "g1MHyQzL49o"
+      ],
+      "modules": [
+        {
+          "id": "c2m1",
+          "name": "Lógica y Algoritmos",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "c2l1",
+              "title": "Qué es un algoritmo",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/U3CGMyjzlvM",
+              "duration": "15 min"
+            },
+            {
+              "id": "c2l2",
+              "title": "Diagramas de flujo",
+              "type": "reading",
+              "content": "Un diagrama de flujo representa gráficamente un algoritmo. Usa símbolos estándar: óvalo (inicio/fin), rectángulo (proceso), rombo (decisión), paralelogramo (entrada/salida). Las flechas indican el flujo de ejecución.",
+              "duration": "10 min"
+            },
+            {
+              "id": "c2l3",
+              "title": "Ejercicios de lógica",
+              "type": "assignment",
+              "content": "Resuelve 5 problemas de lógica: (1) calcular el área de un triángulo, (2) determinar si un número es par o impar, (3) encontrar el mayor de 3 números, (4) calcular el factorial de un número, (5) determinar si un año es bisiesto. Entrégalos en un documento de texto.",
+              "duration": "40 min",
+              "dueDate": "2026-06-03"
+            }
+          ]
+        },
+        {
+          "id": "c2m2",
+          "name": "Python Básico",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "c2l4",
+              "title": "Instalación y primeros pasos",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/kqtD5dpn9C8",
+              "duration": "14 min"
+            },
+            {
+              "id": "c2l5",
+              "title": "Estructuras de control",
+              "type": "reading",
+              "content": "Python usa if/elif/else para condicionales, for para iterar sobre secuencias, y while para bucles con condición. La indentación es obligatoria y define los bloques de código. range() genera secuencias numéricas.",
+              "duration": "12 min"
+            },
+            {
+              "id": "c2l6",
+              "title": "Calculadora en Python",
+              "type": "assignment",
+              "content": "Crea una calculadora en Python que ejecute operaciones básicas (suma, resta, multiplicación, división) usando un menú interactivo. Debe manejar errores de división por cero y permitir al usuario repetir operaciones.",
+              "duration": "35 min",
+              "dueDate": "2026-06-10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "Bases de Datos",
+      "description": "Domina SQL y MongoDB. Aprende a diseñar esquemas, consultar datos y trabajar con bases relacionales y NoSQL.",
+      "instructor": "Abraham",
+      "color": "#137333",
+      "codersEnrolled": [
+        "hm2xQ5yt7A",
+        "ckLrkunYNus",
+        "ZpAr7gpwgzY",
+        "0iAMfhRi9_Y",
+        "W33ruxde0X0",
+        "9mrY8BFqpFI",
+        "xdiF85j288o"
+      ],
+      "modules": [
+        {
+          "id": "c3m1",
+          "name": "SQL y Bases Relacionales",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "c3l1",
+              "title": "Introducción a bases de datos relacionales",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/zbMHLJ0cYbw",
+              "duration": "16 min"
+            },
+            {
+              "id": "c3l2",
+              "title": "SQL: SELECT, INSERT, UPDATE, DELETE",
+              "type": "reading",
+              "content": "SQL es el lenguaje estándar para bases relacionales. SELECT consulta datos, INSERT agrega registros, UPDATE modifica existentes y DELETE elimina. Se usan cláusulas WHERE para filtrar, ORDER BY para ordenar y JOIN para combinar tablas.",
+              "duration": "15 min"
+            },
+            {
+              "id": "c3l3",
+              "title": "Diseño de esquema E-Commerce",
+              "type": "assignment",
+              "content": "Diseña el esquema SQL para un e-commerce. Crea las tablas: usuarios, productos, categorías, órdenes y detalles_orden. Define claves primarias, foráneas y relaciones. Escribe consultas para: listar productos por categoría, obtener órdenes de un usuario y calcular el total de una orden.",
+              "duration": "50 min",
+              "dueDate": "2026-06-07"
+            }
+          ]
+        },
+        {
+          "id": "c3m2",
+          "name": "MongoDB y NoSQL",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "c3l4",
+              "title": "Diferencias entre SQL y NoSQL",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/4vTq5Uw4p3s",
+              "duration": "13 min"
+            },
+            {
+              "id": "c3l5",
+              "title": "CRUD en MongoDB",
+              "type": "reading",
+              "content": "MongoDB usa documentos JSON (BSON). Las colecciones son como tablas. Métodos principales: db.collection.find() para consultar, insertOne()/insertMany() para insertar, updateOne()/updateMany() para actualizar, deleteOne()/deleteMany() para eliminar. Usa filtros con operadores $gt, $in, $regex.",
+              "duration": "12 min"
+            },
+            {
+              "id": "c3l6",
+              "title": "Migrar esquema SQL a MongoDB",
+              "type": "assignment",
+              "content": "Toma el esquema SQL del E-Commerce del módulo anterior y transfórmalo a un diseño de documentos MongoDB. Decide qué va en colecciones separadas y qué va embebido. Crea los documentos de ejemplo e inserta al menos 3 productos y 2 usuarios con órdenes.",
+              "duration": "45 min",
+              "dueDate": "2026-06-14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "name": "Metodologías Ágiles",
+      "description": "Aprende Git, GitHub, Scrum y trabajo colaborativo. Prepárate para trabajar en equipos de desarrollo profesional.",
+      "instructor": "Abraham",
+      "color": "#f9ab00",
+      "codersEnrolled": [
+        "AbVlA_BHMJI",
+        "ni1vY3658rA",
+        "837b45c0",
+        "8V02t1uw-90",
+        "RRYWvoyBPuw",
+        "QVbTrOh4XMs",
+        "W33ruxde0X0"
+      ],
+      "modules": [
+        {
+          "id": "c4m1",
+          "name": "Git & GitHub",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "c4l1",
+              "title": "Control de versiones con Git",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/8JJ101D3knE",
+              "duration": "20 min"
+            },
+            {
+              "id": "c4l2",
+              "title": "Ramas y merge",
+              "type": "reading",
+              "content": "Las ramas (branches) en Git permiten trabajar en features sin afectar la rama principal. git branch crea una rama, git checkout la activa, git merge integra cambios. Las ramas comunes son main, develop, feature/*, release/*. Los conflictos se resuelven manualmente.",
+              "duration": "12 min"
+            },
+            {
+              "id": "c4l3",
+              "title": "Flujo de trabajo colaborativo",
+              "type": "assignment",
+              "content": "Simula un flujo de trabajo en equipo: (1) crea un repo en GitHub, (2) clónalo, (3) crea una rama feature/nueva-funcion, (4) haz commits, (5) abre un Pull Request, (6) haz merge. Entrega la URL del PR.",
+              "duration": "40 min",
+              "dueDate": "2026-06-08"
+            }
+          ]
+        },
+        {
+          "id": "c4m2",
+          "name": "Scrum y Trabajo en Equipo",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "c4l4",
+              "title": "Introducción a Scrum",
+              "type": "video",
+              "content": "https://www.youtube.com/embed/9TycLR0TqFA",
+              "duration": "18 min"
+            },
+            {
+              "id": "c4l5",
+              "title": "Roles, eventos y artefactos",
+              "type": "reading",
+              "content": "Scrum tiene 3 roles: Product Owner, Scrum Master y Dev Team. Eventos: Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective. Artefactos: Product Backlog, Sprint Backlog, Increment. Los sprints duran 1-4 semanas.",
+              "duration": "10 min"
+            },
+            {
+              "id": "c4l6",
+              "title": "Planificación de Sprint",
+              "type": "assignment",
+              "content": "Crea un tablero Scrum en Trello o papel para un proyecto de app de clima. Define: 5 historias de usuario en el Product Backlog, criterios de aceptación para cada una, y planifica un Sprint de 1 semana con al menos 3 historias. Entrega foto o captura del tablero.",
+              "duration": "35 min",
+              "dueDate": "2026-06-15"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progress": [
+    {
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c1l1",
+      "completed": true,
+      "completedAt": "2026-05-20T00:48:34.068Z"
+    },
+    {
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c1l2",
+      "completed": true,
+      "completedAt": "2026-05-19T10:15:00Z"
+    },
+    {
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c1l3",
+      "completed": true,
+      "completedAt": "2026-05-20T08:45:00Z"
+    },
+    {
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c2l1",
+      "completed": true,
+      "completedAt": "2026-05-17T14:00:00Z"
+    },
+    {
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c2l2",
+      "completed": true,
+      "completedAt": "2026-05-18T11:30:00Z"
+    },
+    {
+      "coderId": "u69yG3WWXy4",
+      "lessonId": "c1l1",
+      "completed": true,
+      "completedAt": "2026-05-19T09:00:00Z"
+    },
+    {
+      "coderId": "u69yG3WWXy4",
+      "lessonId": "c1l2",
+      "completed": true,
+      "completedAt": "2026-05-20T10:00:00Z"
+    },
+    {
+      "coderId": "g1MHyQzL49o",
+      "lessonId": "c1l1",
+      "completed": true,
+      "completedAt": "2026-05-18T15:00:00Z"
+    },
+    {
+      "coderId": "g1MHyQzL49o",
+      "lessonId": "c2l1",
+      "completed": true,
+      "completedAt": "2026-05-19T09:30:00Z"
+    },
+    {
+      "coderId": "wWQzWIMi88Q",
+      "lessonId": "c2l1",
+      "completed": true,
+      "completedAt": "2026-05-20T10:00:00Z"
+    },
+    {
+      "coderId": "wWQzWIMi88Q",
+      "lessonId": "c2l2",
+      "completed": true,
+      "completedAt": "2026-05-20T16:30:00Z"
+    },
+    {
+      "coderId": "hm2xQ5yt7A",
+      "lessonId": "c3l1",
+      "completed": true,
+      "completedAt": "2026-05-19T11:00:00Z"
+    },
+    {
+      "coderId": "AbVlA_BHMJI",
+      "lessonId": "c4l1",
+      "completed": true,
+      "completedAt": "2026-05-20T08:00:00Z"
+    },
+    {
+      "coderId": "AbVlA_BHMJI",
+      "lessonId": "c4l2",
+      "completed": true,
+      "completedAt": "2026-05-20T14:00:00Z"
+    },
+    {
+      "coderId": "837b45c0",
+      "lessonId": "c4l1",
+      "completed": true,
+      "completedAt": "2026-05-20T00:45:17.927Z"
+    },
+    {
+      "coderId": "837b45c0",
+      "lessonId": "c4l2",
+      "completed": true,
+      "completedAt": "2026-05-20T00:46:51.480Z"
+    },
+    {
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c1l4",
+      "completed": true,
+      "completedAt": "2026-05-20T00:47:42.294Z"
+    },
+    {
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c1l5",
+      "completed": true,
+      "completedAt": "2026-05-20T00:57:09.691Z"
+    },
+    {
+      "coderId": "test",
+      "lessonId": "test",
+      "completed": true,
+      "completedAt": "2026-05-20T00:49:21.329Z"
+    },
+    {
+      "coderId": "test",
+      "lessonId": "test",
+      "completed": true
+    },
+    {
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c1l10",
+      "completed": true,
+      "completedAt": "2026-05-20T00:58:18.756Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "s1",
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c1l4",
+      "content": "https://mi-portfolio-emanuel.netlify.app",
+      "submittedAt": "2026-05-22T18:30:00Z",
+      "grade": 92,
+      "feedback": "Excelente trabajo Emanuel. La página tiene una estructura semántica muy clara y el uso de Flexbox es correcto. Me gustó la paleta de colores que elegiste. Para mejorar: agrega media queries para tablets."
+    },
+    {
+      "id": "s2",
+      "coderId": "u69yG3WWXy4",
+      "lessonId": "c1l4",
+      "content": "https://profile-carlos.netlify.app",
+      "submittedAt": "2026-05-23T09:15:00Z",
+      "grade": 85,
+      "feedback": "Buen trabajo Nando. La página es funcional y se ve bien en desktop. Te recomiendo practicar más la parte responsive y usar unidades relativas (rem, %) en lugar de píxeles."
+    },
+    {
+      "id": "s3",
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c2l3",
+      "content": "https://gist.github.com/emanuel/ejercicios-logica",
+      "submittedAt": "2026-05-25T20:00:00Z",
+      "grade": null,
+      "feedback": null
+    },
+    {
+      "id": "s4",
+      "coderId": "g1MHyQzL49o",
+      "lessonId": "c1l4",
+      "content": "https://mi-sitio-joiner.vercel.app",
+      "submittedAt": "2026-05-24T14:00:00Z",
+      "grade": 78,
+      "feedback": "Buen inicio Joiner. La estructura HTML es correcta. El CSS necesita más trabajo: los colores no contrastan bien y el layout se rompe en pantallas pequeñas. Revisa los ejemplos de Flexbox del módulo."
+    },
+    {
+      "id": "s1779238579140",
+      "coderId": "7qDJ1-FE8XM",
+      "lessonId": "c1l8",
+      "content": "https://github.com/emanuel/todo-list",
+      "submittedAt": "2026-05-20T00:58:18.912Z",
+      "grade": null,
+      "feedback": null
+    }
+  ]
+}
